@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copilot Podcast — Conversations on AI, Code &amp; Creativity</title>
+  <meta name="description" content="Copilot Podcast — weekly conversations about AI, software craftsmanship and the people building the future." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+</head>
+<body>
+
+  <!-- Cursor glow -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__inner container">
+      <a href="#top" class="nav__logo">
+        <span class="nav__logo-mark">
+          <span class="eq"><i></i><i></i><i></i><i></i></span>
+        </span>
+        <span class="nav__logo-text">Copilot<em>Podcast</em></span>
+      </a>
+
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#episodes" class="nav__link">Episodes</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="#hosts" class="nav__link">Hosts</a>
+        <a href="#reviews" class="nav__link">Reviews</a>
+        <a href="#subscribe" class="btn btn--small btn--primary nav__cta">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12v6M12 4v16M19 9v9"/></svg>
+          Listen Now
+        </a>
+      </nav>
+
+      <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="orb orb--1"></div>
+        <div class="orb orb--2"></div>
+        <div class="orb orb--3"></div>
+        <div class="grid-overlay"></div>
+        <div class="noise"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__eyebrow reveal">
+            <span class="pulse-dot"></span> New episode every Tuesday
+          </p>
+
+          <h1 class="hero__title">
+            <span class="line"><span>Where&nbsp;<em class="grad">humans</em></span></span>
+            <span class="line"><span>and&nbsp;<em class="grad">machines</em></span></span>
+            <span class="line"><span>talk shop.</span></span>
+          </h1>
+
+          <p class="hero__sub reveal">
+            The Copilot Podcast brings you unfiltered conversations with the
+            engineers, designers and dreamers shaping the age of AI — one
+            episode at a time.
+          </p>
+
+          <div class="hero__actions reveal">
+            <a href="#episodes" class="btn btn--primary btn--lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+              Play latest episode
+            </a>
+            <a href="#subscribe" class="btn btn--ghost btn--lg">Browse platforms</a>
+          </div>
+
+          <div class="hero__stats reveal">
+            <div class="stat"><strong data-count="142">0</strong><span>Episodes</span></div>
+            <div class="stat"><strong data-count="2.4" data-suffix="M">0</strong><span>Downloads</span></div>
+            <div class="stat"><strong data-count="4.9" data-decimals="1">0</strong><span>★ Rating</span></div>
+          </div>
+        </div>
+
+        <div class="hero__visual" aria-hidden="true">
+          <div class="player-card tilt">
+            <div class="player-card__glow"></div>
+            <div class="player-card__cover">
+              <div class="cover-art">
+                <span class="cover-art__ring"></span>
+                <span class="cover-art__ring cover-art__ring--2"></span>
+                <svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                  <rect x="9" y="2" width="6" height="12" rx="3"/>
+                  <path d="M5 10a7 7 0 0 0 14 0M12 17v4M8.5 21h7"/>
+                </svg>
+              </div>
+              <div class="player-card__meta">
+                <span class="chip">EP 142</span>
+                <h3>The Ghost in the Autocomplete</h3>
+                <p>with Dr. Amara Chen</p>
+              </div>
+            </div>
+            <div class="waveform" id="heroWave"></div>
+            <div class="player-card__controls">
+              <span class="time">14:32</span>
+              <div class="controls">
+                <button class="ctrl" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M11 18V6l-8.5 6 8.5 6zm.5-6 8.5 6V6l-8.5 6z"/></svg></button>
+                <button class="ctrl ctrl--play is-playing" aria-label="Pause"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                <button class="ctrl" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13 6v12l8.5-6L13 6zM4 18l8.5-6L4 6v12z"/></svg></button>
+              </div>
+              <span class="time">48:07</span>
+            </div>
+          </div>
+
+          <div class="float-chip float-chip--1">🎧 12,408 listening now</div>
+          <div class="float-chip float-chip--2">⚡ #1 in Technology</div>
+        </div>
+      </div>
+
+      <a class="hero__scroll" href="#episodes" aria-label="Scroll to episodes">
+        <span class="mouse"><span class="mouse__wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>AI &amp; Code</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Dev Culture</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Open Source</span><i>✦</i><span>Future of Work</span><i>✦</i>
+        <span>AI &amp; Code</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Dev Culture</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Open Source</span><i>✦</i><span>Future of Work</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ EPISODES ============ -->
+    <section class="section" id="episodes">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Fresh from the mic</p>
+          <h2 class="section__title">Latest <em class="grad">episodes</em></h2>
+          <p class="section__sub">Hit play right here — no app required.</p>
+        </div>
+
+        <div class="episodes" id="episodeList"><!-- populated by JS --></div>
+
+        <div class="section__more reveal">
+          <a href="#subscribe" class="btn btn--ghost">View all 142 episodes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section section--about" id="about">
+      <div class="container about">
+        <div class="about__visual reveal" aria-hidden="true">
+          <div class="orbit">
+            <div class="orbit__center">🎙️</div>
+            <div class="orbit__ring orbit__ring--1"><span class="orbit__sat">🤖</span></div>
+            <div class="orbit__ring orbit__ring--2"><span class="orbit__sat">💡</span></div>
+            <div class="orbit__ring orbit__ring--3"><span class="orbit__sat">⌨️</span></div>
+          </div>
+        </div>
+        <div class="about__copy">
+          <p class="section__eyebrow reveal">Why we exist</p>
+          <h2 class="section__title reveal">Less hype.<br/>More <em class="grad">honest signal.</em></h2>
+          <p class="reveal">
+            Every week we sit down with the people actually building with AI —
+            not to sell you a future, but to understand the one already arriving.
+            Real workflows, real failures, real breakthroughs.
+          </p>
+          <ul class="ticks">
+            <li class="reveal">Deep technical dives that stay human</li>
+            <li class="reveal">Guests from indie hackers to research labs</li>
+            <li class="reveal">Zero ads in the first 100 episodes — still counting</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HOSTS ============ -->
+    <section class="section" id="hosts">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Behind the mics</p>
+          <h2 class="section__title">Your <em class="grad">hosts</em></h2>
+        </div>
+
+        <div class="hosts">
+          <article class="host-card tilt reveal">
+            <div class="host-card__avatar" style="--h: 258">MK</div>
+            <h3>Maya Kapoor</h3>
+            <p class="host-card__role">Engineer · Ex-compiler nerd</p>
+            <p class="host-card__bio">Asks the questions your tech lead is afraid to. Believes every abstraction leaks — beautifully.</p>
+          </article>
+          <article class="host-card tilt reveal">
+            <div class="host-card__avatar" style="--h: 172">JO</div>
+            <h3>Jonas Okafor</h3>
+            <p class="host-card__role">Designer · Recovering founder</p>
+            <p class="host-card__bio">Thinks in interfaces, talks in metaphors. Will absolutely bring up typography unprompted.</p>
+          </article>
+          <article class="host-card tilt reveal">
+            <div class="host-card__avatar" style="--h: 12">AI</div>
+            <h3>“Pal”</h3>
+            <p class="host-card__role">Resident AI co-host</p>
+            <p class="host-card__bio">Our in-studio model that fact-checks live, loses debates gracefully, and never needs coffee.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section section--reviews" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="section__eyebrow">Listener love</p>
+          <h2 class="section__title">What the <em class="grad">community</em> says</h2>
+        </div>
+        <div class="reviews">
+          <blockquote class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“The only tech podcast where I actually finish every episode. The pairing of a skeptic and an optimist is chef's kiss.”</p>
+            <footer>— @devrelic, Apple Podcasts</footer>
+          </blockquote>
+          <blockquote class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Episode 128 changed how our whole team does code review. Sent it to 30 people the same day.”</p>
+            <footer>— Priya S., Spotify</footer>
+          </blockquote>
+          <blockquote class="review-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>“Smart without being smug. Funny without trying too hard. Basically the friend group I wish I had.”</p>
+            <footer>— @nullpointer_ex, Pocket Casts</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUBSCRIBE ============ -->
+    <section class="section section--subscribe" id="subscribe">
+      <div class="container">
+        <div class="subscribe-card reveal">
+          <div class="subscribe-card__glow" aria-hidden="true"></div>
+          <h2 class="section__title">Never miss an <em class="grad">episode</em></h2>
+          <p class="section__sub">Follow on your favorite platform, or get every episode in your inbox.</p>
+
+          <div class="platforms">
+            <a class="platform" href="#" aria-label="Listen on Spotify"><span>🟢</span> Spotify</a>
+            <a class="platform" href="#" aria-label="Listen on Apple Podcasts"><span>🟣</span> Apple Podcasts</a>
+            <a class="platform" href="#" aria-label="Listen on YouTube"><span>🔴</span> YouTube</a>
+            <a class="platform" href="#" aria-label="Subscribe via RSS"><span>🟠</span> RSS</a>
+          </div>
+
+          <form class="subscribe-form" id="subscribeForm" novalidate>
+            <label class="visually-hidden" for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            <button type="submit" class="btn btn--primary">Subscribe</button>
+          </form>
+          <p class="subscribe-form__msg" id="formMsg" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="nav__logo">
+        <span class="nav__logo-mark"><span class="eq"><i></i><i></i><i></i><i></i></span></span>
+        <span class="nav__logo-text">Copilot<em>Podcast</em></span>
+      </a>
+      <p class="footer__tag">Recorded with humans. Edited with love. Fact-checked by Pal.</p>
+      <p class="footer__copy">© <span id="year"></span> Copilot Podcast. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============ STICKY MINI PLAYER ============ -->
+  <div class="mini-player" id="miniPlayer" aria-hidden="true">
+    <div class="mini-player__wave"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mini-player__meta">
+      <strong id="miniTitle">—</strong>
+      <span id="miniTime">00:00</span>
+    </div>
+    <div class="mini-player__progress"><div class="mini-player__bar" id="miniBar"></div></div>
+    <button class="ctrl ctrl--play" id="miniToggle" aria-label="Pause">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button class="ctrl" id="miniClose" aria-label="Close player">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
