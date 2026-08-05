@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎙️</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237c5cff' stroke-width='2' stroke-linecap='round'%3E%3Crect x='9' y='2' width='6' height='12' rx='3'/%3E%3Cpath d='M5 10a7 7 0 0 0 14 0M12 17v4M8.5 21h7'/%3E%3C/svg%3E" />
 </head>
 <body>
 
@@ -84,7 +84,7 @@
           <div class="hero__stats reveal">
             <div class="stat"><strong data-count="142">0</strong><span>Episodes</span></div>
             <div class="stat"><strong data-count="2.4" data-suffix="M">0</strong><span>Downloads</span></div>
-            <div class="stat"><strong data-count="4.9" data-decimals="1">0</strong><span>★ Rating</span></div>
+            <div class="stat"><strong data-count="4.9" data-decimals="1">0</strong><span>Avg. rating</span></div>
           </div>
         </div>
 
@@ -118,8 +118,14 @@
             </div>
           </div>
 
-          <div class="float-chip float-chip--1">🎧 12,408 listening now</div>
-          <div class="float-chip float-chip--2">⚡ #1 in Technology</div>
+          <div class="float-chip float-chip--1">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+            12,408 listening now
+          </div>
+          <div class="float-chip float-chip--2">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+            #1 in Technology
+          </div>
         </div>
       </div>
 
@@ -131,8 +137,8 @@
     <!-- ============ MARQUEE ============ -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>AI &amp; Code</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Dev Culture</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Open Source</span><i>✦</i><span>Future of Work</span><i>✦</i>
-        <span>AI &amp; Code</span><i>✦</i><span>Machine Learning</span><i>✦</i><span>Dev Culture</span><i>✦</i><span>Design Systems</span><i>✦</i><span>Open Source</span><i>✦</i><span>Future of Work</span><i>✦</i>
+        <span>AI &amp; Code</span><i></i><span>Machine Learning</span><i></i><span>Dev Culture</span><i></i><span>Design Systems</span><i></i><span>Open Source</span><i></i><span>Future of Work</span><i></i>
+        <span>AI &amp; Code</span><i></i><span>Machine Learning</span><i></i><span>Dev Culture</span><i></i><span>Design Systems</span><i></i><span>Open Source</span><i></i><span>Future of Work</span><i></i>
       </div>
     </div>
 
@@ -158,10 +164,24 @@
       <div class="container about">
         <div class="about__visual reveal" aria-hidden="true">
           <div class="orbit">
-            <div class="orbit__center">🎙️</div>
-            <div class="orbit__ring orbit__ring--1"><span class="orbit__sat">🤖</span></div>
-            <div class="orbit__ring orbit__ring--2"><span class="orbit__sat">💡</span></div>
-            <div class="orbit__ring orbit__ring--3"><span class="orbit__sat">⌨️</span></div>
+            <div class="orbit__center">
+              <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M8.5 21h7"/></svg>
+            </div>
+            <div class="orbit__ring orbit__ring--1">
+              <span class="orbit__sat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2.5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+              </span>
+            </div>
+            <div class="orbit__ring orbit__ring--2">
+              <span class="orbit__sat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.8.6 1.5 1.9 1.5 2.6V17h4v-.5c0-.7.7-2 1.5-2.6A6 6 0 0 0 12 3z"/></svg>
+              </span>
+            </div>
+            <div class="orbit__ring orbit__ring--3">
+              <span class="orbit__sat">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+              </span>
+            </div>
           </div>
         </div>
         <div class="about__copy">
@@ -173,9 +193,9 @@
             Real workflows, real failures, real breakthroughs.
           </p>
           <ul class="ticks">
-            <li class="reveal">Deep technical dives that stay human</li>
-            <li class="reveal">Guests from indie hackers to research labs</li>
-            <li class="reveal">Zero ads in the first 100 episodes — still counting</li>
+            <li class="reveal"><span class="tick-icon"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></span>Deep technical dives that stay human</li>
+            <li class="reveal"><span class="tick-icon"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></span>Guests from indie hackers to research labs</li>
+            <li class="reveal"><span class="tick-icon"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12.5 5.5 5.5L20 6.5"/></svg></span>Zero ads in the first 100 episodes — still counting</li>
           </ul>
         </div>
       </div>
@@ -221,17 +241,17 @@
         </div>
         <div class="reviews">
           <blockquote class="review-card reveal">
-            <div class="stars">★★★★★</div>
+            <div class="stars" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg></div>
             <p>“The only tech podcast where I actually finish every episode. The pairing of a skeptic and an optimist is chef's kiss.”</p>
             <footer>— @devrelic, Apple Podcasts</footer>
           </blockquote>
           <blockquote class="review-card reveal">
-            <div class="stars">★★★★★</div>
+            <div class="stars" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg></div>
             <p>“Episode 128 changed how our whole team does code review. Sent it to 30 people the same day.”</p>
             <footer>— Priya S., Spotify</footer>
           </blockquote>
           <blockquote class="review-card reveal">
-            <div class="stars">★★★★★</div>
+            <div class="stars" aria-label="Rated 5 out of 5 stars"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6L12 2z"/></svg></div>
             <p>“Smart without being smug. Funny without trying too hard. Basically the friend group I wish I had.”</p>
             <footer>— @nullpointer_ex, Pocket Casts</footer>
           </blockquote>
@@ -248,10 +268,22 @@
           <p class="section__sub">Follow on your favorite platform, or get every episode in your inbox.</p>
 
           <div class="platforms">
-            <a class="platform" href="#" aria-label="Listen on Spotify"><span>🟢</span> Spotify</a>
-            <a class="platform" href="#" aria-label="Listen on Apple Podcasts"><span>🟣</span> Apple Podcasts</a>
-            <a class="platform" href="#" aria-label="Listen on YouTube"><span>🔴</span> YouTube</a>
-            <a class="platform" href="#" aria-label="Subscribe via RSS"><span>🟠</span> RSS</a>
+            <a class="platform" href="#" aria-label="Listen on Spotify">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141 4.32-1.32 9.72-.66 13.44 1.62.36.181.54.78.301 1.201zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              Spotify
+            </a>
+            <a class="platform" href="#" aria-label="Listen on Apple Podcasts">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+              Apple Podcasts
+            </a>
+            <a class="platform" href="#" aria-label="Listen on YouTube">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube
+            </a>
+            <a class="platform" href="#" aria-label="Subscribe via RSS">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></svg>
+              RSS
+            </a>
           </div>
 
           <form class="subscribe-form" id="subscribeForm" novalidate>

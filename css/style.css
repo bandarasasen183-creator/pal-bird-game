@@ -349,6 +349,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* Floating chips */
 .float-chip {
   position: absolute;
+  display: inline-flex; align-items: center; gap: 0.5em;
   font-size: 0.8rem; font-weight: 600;
   background: var(--surface-2); border: 1px solid var(--border);
   border-radius: 99px; padding: 0.55em 1.1em;
@@ -405,7 +406,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   color: var(--text-dim); white-space: nowrap; text-transform: uppercase;
   letter-spacing: 0.12em;
 }
-.marquee__track i { color: var(--accent-1); font-style: normal; }
+.marquee__track i {
+  width: 7px; height: 7px; flex-shrink: 0;
+  background: var(--grad); transform: rotate(45deg); border-radius: 1.5px;
+}
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ============================================================
@@ -528,12 +532,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 .ticks { list-style: none; display: grid; gap: 0.9rem; }
 .ticks li { display: flex; align-items: center; gap: 0.8rem; font-weight: 500; }
-.ticks li::before {
-  content: "✓"; flex-shrink: 0;
+.tick-icon {
+  flex-shrink: 0;
   display: grid; place-items: center;
   width: 26px; height: 26px; border-radius: 50%;
   background: rgba(0, 212, 255, 0.12); color: var(--accent-2);
-  font-size: 0.8rem; font-weight: 800;
 }
 
 /* Orbit animation */
@@ -541,9 +544,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .orbit__center {
   position: absolute; inset: 0; margin: auto;
   width: 110px; height: 110px; border-radius: 50%;
-  display: grid; place-items: center; font-size: 3rem;
-  background: var(--surface-2); border: 1px solid var(--border);
-  backdrop-filter: blur(10px);
+  display: grid; place-items: center; color: #fff;
+  background: var(--grad);
   box-shadow: 0 0 60px rgba(124, 92, 255, 0.35);
   animation: center-pulse 4s ease-in-out infinite;
 }
@@ -561,8 +563,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .orbit__ring--3 { width: 100%; height: 100%; animation-duration: 30s; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .orbit__sat {
-  position: absolute; top: -17px; left: 50%; translate: -50% 0;
-  font-size: 1.5rem;
+  position: absolute; top: -20px; left: 50%; translate: -50% 0;
+  display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--bg-soft); border: 1px solid var(--border);
+  color: var(--accent-2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
   animation: spin linear infinite reverse;
   animation-duration: inherit;
   animation-direction: inherit;
@@ -611,7 +617,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transition: transform 0.45s var(--ease-spring), border-color 0.4s;
 }
 .review-card:hover { transform: translateY(-6px); border-color: rgba(0, 212, 255, 0.4); }
-.stars { color: #ffc555; letter-spacing: 0.2em; margin-bottom: 1rem; }
+.stars { display: flex; gap: 0.3rem; color: #ffc555; margin-bottom: 1rem; }
 .review-card p { font-size: 0.98rem; margin-bottom: 1.2rem; }
 .review-card footer { font-size: 0.85rem; color: var(--text-dim); }
 
@@ -648,6 +654,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   border-color: rgba(124, 92, 255, 0.55);
   background: rgba(124, 92, 255, 0.12);
 }
+.platform svg { color: var(--text-dim); transition: color 0.3s; }
+.platform:hover svg { color: var(--accent-2); }
 
 .subscribe-form {
   display: flex; gap: 0.8rem; justify-content: center;

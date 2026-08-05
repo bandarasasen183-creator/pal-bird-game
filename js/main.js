@@ -319,7 +319,7 @@ form.addEventListener("submit", (e) => {
     formMsg.textContent = "Hmm, that email doesn't look right — mind double-checking?";
     return;
   }
-  formMsg.textContent = "🎉 You're in! Check your inbox for a welcome note.";
+  formMsg.textContent = "You're in — check your inbox for a welcome note.";
   form.reset();
 });
 
