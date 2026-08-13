@@ -7,7 +7,7 @@ nothing off the device and costs nothing.
 - `app/` — the calculator (open `app/index.html` in any browser, or install it
   to a home screen; it works offline once loaded).
 - `test/engine.test.js` — engine tests: `node calculator/test/engine.test.js`
-- `../ios/` — the Xcode project that ships `app/` as a native iPhone app.
+- `../ios/` — a separate, native SwiftUI iPhone app built from the same design.
 
 ## What it does
 

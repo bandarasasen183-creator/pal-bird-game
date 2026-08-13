@@ -1,62 +1,98 @@
 # fx-8200 AU — iPhone app
 
-An offline scientific calculator for iPhone that behaves like the Casio
-fx-8200 AU ClassWiz. No account, no subscription, no network access.
+A native SwiftUI scientific calculator that works like the Casio fx-8200 AU
+ClassWiz. No account, no subscription, and no network code anywhere in it.
 
 ## Build and run
 
 You need a Mac with Xcode 15 or newer.
 
 1. Open `ios/FX8200.xcodeproj`.
-2. Select the **FX8200** target → **Signing & Capabilities**.
-   - Set **Team** to your Apple ID (add one under Xcode → Settings → Accounts;
-     a free Apple ID is enough).
-   - Change **Bundle Identifier** from `com.yourname.fx8200` to something
-     unique to you, e.g. `com.jsmith.fx8200`. Xcode will not sign until this
-     is unique.
-3. Pick your iPhone (or a simulator) from the device menu and press **⌘R**.
+2. Select the **FX8200** target → **Signing & Capabilities**:
+   - set **Team** to your Apple ID (add one under Xcode → Settings → Accounts;
+     a free Apple ID is enough);
+   - change **Bundle Identifier** from `com.yourname.fx8200` to something
+     unique to you, e.g. `com.jsmith.fx8200` — Xcode will not sign until it is.
+3. Choose your iPhone (or a simulator) and press **⌘R**.
 
-On a free Apple ID the app stays installed for 7 days, then needs a re-run
-from Xcode. A paid Apple Developer account ($99/yr) extends that to a year.
-For the simulator neither is needed.
+On a free Apple ID the app stays installed for 7 days and then needs another
+run from Xcode. A paid Apple Developer account extends that to a year. The
+simulator needs neither.
 
-First launch on a physical device: iOS will ask you to trust the developer
-certificate under **Settings → General → VPN & Device Management**.
+First run on a real phone: iOS will ask you to trust the certificate under
+**Settings → General → VPN & Device Management**.
 
-## What is in here
+## Check it is behaving
 
-| File | Purpose |
-|---|---|
-| `FX8200/FX8200App.swift` | App entry point; full-screen, portrait, dark. |
-| `FX8200/CalculatorView.swift` | Hosts the calculator and bridges key presses to the Taptic engine. |
-| `FX8200/Assets.xcassets` | App icon and accent colour. |
-| `../calculator/app` | The calculator itself — referenced by the project as a blue folder, copied into the app bundle at build time. |
+The engine ships with its own test suite, so you can verify a build on the
+device itself: **SETTINGS → About → Self Test**. It runs about sixty checks —
+exact surds, the trigonometry table, Casio's precedence rules, number
+formatting, the distributions — and shows `60/60 passed` or the first few
+failures.
 
-The calculator engine and interface are the shared front end in
-`../calculator/app`, running inside a full-screen `WKWebView` with no browser
-furniture: no address bar, no scrolling, no zooming, no network. Key presses
-trigger real haptics through a native message bridge, and everything is loaded
-from the app bundle with `loadFileURL`, so it works in aeroplane mode.
+Please run that once after the first successful build. It was written without
+access to a Swift compiler (see below), so it is the fastest way to confirm
+everything landed correctly.
 
-Why that structure: the maths engine (exact fractions and surds, the natural
-textbook display, the six apps) is already written and tested — see
-`calculator/test/engine.test.js` — and this keeps one implementation rather
-than two that can disagree. If you would rather have the whole thing rewritten
-in pure SwiftUI, that is a bigger job but perfectly doable; say the word.
-
-## Editing the calculator
-
-Change anything under `calculator/app/` and rebuild — the folder reference
-picks up new files automatically, no need to add them to the target. Run the
-engine tests with:
+## How it is put together
 
 ```
-node calculator/test/engine.test.js
+FX8200App.swift          app entry point: full screen, portrait, dark
+
+Engine/Exact.swift       exact values as sums of (n/d)·√r·π^p
+Engine/Scalar.swift      real and complex numbers on top of that, and the
+                         function library, including the exact trig table
+Engine/Expr.swift        the editable document model and its cursor
+Engine/Parser.swift      node list → syntax tree, with Casio's precedence
+Engine/Evaluator.swift   tree → value
+Engine/Formatter.swift   value → what the display shows
+Engine/Statistics.swift  summary figures, quartiles, seven regression models
+Engine/Distributions.swift  binomial, Poisson, normal, inverse normal
+Engine/SelfTest.swift    the on-device test suite
+
+UI/MathView.swift        the natural textbook display, drawn in SwiftUI
+UI/Keys.swift            what is printed on each key and what it inserts
+UI/DeviceView.swift      the physical calculator: body, display, keyboard
+
+App/Machine.swift        state, screen stack, persistence
+App/Screens.swift        SETTINGS, CATALOG, TOOLS, VARIABLE, FUNCTION, FORMAT
+App/Apps.swift           the six apps behind the HOME menu
 ```
 
-## If the screen is blank
+Everything is drawn with SwiftUI. `MathView` is recursive: fractions stack,
+radicals and brackets stretch as overlays over their contents, superscripts
+shrink and ride high on a custom `mathAxis` alignment guide. Key presses fire
+on touch-down through a zero-distance drag gesture, with a Taptic tap under
+each one, so it feels like a keypad rather than a set of buttons.
 
-That means the `app` folder did not make it into the bundle. In Xcode, select
-the FX8200 target → **Build Phases → Copy Bundle Resources** and confirm the
-blue `app` folder is listed. The app shows a message saying exactly this
-rather than failing silently.
+State persists in `UserDefaults` between launches: settings, variables,
+vectors, the `f(x)` and `g(x)` definitions, statistics data and the table
+range.
+
+## One thing to know about how this was written
+
+This app was written in an environment with **no macOS and no Swift toolchain**,
+so the Swift has never been through a compiler. The algorithms are ports of an
+implementation that *is* tested — the JavaScript engine under
+`../calculator`, which passes 68 tests — and the code was written
+conservatively to keep the surface for compile errors small: no clever
+generics, small view bodies, overflow-checked integer arithmetic throughout the
+exact engine.
+
+Even so, expect the possibility of a few compile errors on the first build.
+They will be ordinary ones — a wrong argument label, a missing import — and
+Xcode will point straight at them. If you would rather not deal with any, the
+browser version in `../calculator/app` is fully tested and installs to the home
+screen as a web app.
+
+## Known differences from the hardware
+
+- **QR codes** (SHIFT `x`) do nothing useful. On the real calculator they hand
+  a calculation to Casio's online viewer, which needs the internet; the app
+  says so rather than pretending.
+- **Distribution list mode** is not implemented — parameters are entered one at
+  a time (the Variable mode).
+- Auto power off and battery indicators do not exist here.
+- Exact-form display limits approximate Casio's, which are governed by the
+  physical display width. Where this falls back to a decimal so would the
+  hardware, but the exact boundary may differ by a digit.

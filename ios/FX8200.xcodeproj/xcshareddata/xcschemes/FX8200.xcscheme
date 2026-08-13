@@ -14,7 +14,7 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "1A0000000000000000000004"
+               BlueprintIdentifier = "FX0000000000000000000004"
                BuildableName = "FX8200.app"
                BlueprintName = "FX8200"
                ReferencedContainer = "container:FX8200.xcodeproj">
@@ -44,7 +44,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1A0000000000000000000004"
+            BlueprintIdentifier = "FX0000000000000000000004"
             BuildableName = "FX8200.app"
             BlueprintName = "FX8200"
             ReferencedContainer = "container:FX8200.xcodeproj">
@@ -61,7 +61,7 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
-            BlueprintIdentifier = "1A0000000000000000000004"
+            BlueprintIdentifier = "FX0000000000000000000004"
             BuildableName = "FX8200.app"
             BlueprintName = "FX8200"
             ReferencedContainer = "container:FX8200.xcodeproj">

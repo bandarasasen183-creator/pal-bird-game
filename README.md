@@ -25,8 +25,8 @@ fx-8200 AU ClassWiz — exact fractions and surds, the natural textbook display,
 and the Calculate / Statistics / Distribution / Table / Complex / Vector apps.
 It runs offline and costs nothing.
 
-- **iPhone app** — open `ios/FX8200.xcodeproj` in Xcode and press ⌘R.
-  See [`ios/README.md`](ios/README.md).
+- **iPhone app** — a native SwiftUI app. Open `ios/FX8200.xcodeproj` in Xcode
+  and press ⌘R. See [`ios/README.md`](ios/README.md).
 - **Browser** — open `calculator/app/index.html`.
   See [`calculator/README.md`](calculator/README.md).
 - **Tests** — `node calculator/test/engine.test.js`
