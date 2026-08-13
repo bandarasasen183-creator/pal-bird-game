@@ -122,9 +122,12 @@
     b.type = 'button';
     b.className = 'key ' + (def.cls || '');
     b.dataset.key = def.id;
+    // The face lives in its own inline box: the button itself is a flex
+    // container, and vertical-align (superscripts, subscripts) does nothing
+    // to flex items.
     if (def.icon) b.innerHTML = ICONS[def.icon];
-    else if (def.html) b.innerHTML = def.html;
-    else b.textContent = def.face || '';
+    else if (def.html) b.innerHTML = '<span class="kface">' + def.html + '</span>';
+    else b.innerHTML = '<span class="kface"></span>', b.firstChild.textContent = def.face || '';
     b.setAttribute('aria-label', def.top || def.face || def.id);
     return b;
   }

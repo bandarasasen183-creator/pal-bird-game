@@ -256,7 +256,17 @@ body {
 .krow.six { grid-template-columns: repeat(6, 1fr); }
 .krow.five { grid-template-columns: repeat(5, 1fr); }
 
-.kslot { display: flex; flex-direction: column; align-items: center; }
+/* The key size is pinned here rather than on the button: an em on the button
+   itself would scale with its own font-size, so keys with small captions
+   (FORMAT) would shrink into pinheads. */
+.kslot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 3.6em;
+  margin: 0 auto;
+}
 
 .klabel {
   font-size: 0.42em;
@@ -274,7 +284,6 @@ body {
   border: 0;
   padding: 0;
   width: 100%;
-  max-width: 3.3em;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: linear-gradient(#ffffff, var(--key-light) 55%, var(--key-light-b));
@@ -309,7 +318,8 @@ body {
 .key.tall { aspect-ratio: auto; height: 100%; min-height: 3.4em; border-radius: 0.9em; }
 .key.small { font-size: 0.72em; }
 .key.tiny { font-size: 0.58em; }
-.key.micro { font-size: 0.46em; letter-spacing: -0.02em; }
+.key.micro { font-size: 0.44em; letter-spacing: -0.01em; }
+.kface { display: inline-block; white-space: nowrap; line-height: 1; }
 .key .sup2 { font-size: 0.62em; vertical-align: super; }
 .key .sub2 { font-size: 0.62em; vertical-align: sub; }
 
