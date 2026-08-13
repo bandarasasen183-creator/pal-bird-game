@@ -133,27 +133,35 @@ final class ListScreen: Screen {
     }
 
     func makeView(_ machine: Machine) -> AnyView {
+        // Everything the ForEach body needs is copied into locals first: its
+        // closure escapes, and this is a class, so touching a property inside
+        // it would otherwise need an explicit self and capture the screen.
         let size = machine.displayFont
         let start = pageStart
         let end = min(items.count, start + perPage)
         let pages = perPage > 0 ? Int(ceil(Double(items.count) / Double(perPage))) : 1
+        let rows = items
+        let chosen = selection
+        let showsNumbers = numbered
+        let heading = title
+        let note = footer
 
         return AnyView(
             VStack(alignment: .leading, spacing: 1) {
-                if !title.isEmpty {
-                    MenuTitle(text: title,
-                              page: pages > 1 ? "\(selection / max(1, perPage) + 1)/\(pages)" : nil,
+                if !heading.isEmpty {
+                    MenuTitle(text: heading,
+                              page: pages > 1 ? "\(chosen / max(1, perPage) + 1)/\(pages)" : nil,
                               size: size)
                 }
                 ForEach(start..<max(start, end), id: \.self) { index in
-                    MenuRow(index: numbered ? index + 1 : nil,
-                            label: items[index].label,
-                            value: items[index].value,
-                            selected: index == selection,
+                    MenuRow(index: showsNumbers ? index + 1 : nil,
+                            label: rows[index].label,
+                            value: rows[index].value,
+                            selected: index == chosen,
                             size: size)
                 }
-                if let footer = footer {
-                    Text(footer).font(LCD.font(size * 0.9)).foregroundColor(LCD.dim)
+                if let note = note {
+                    Text(note).font(LCD.font(size * 0.9)).foregroundColor(LCD.dim)
                 }
                 Spacer(minLength: 0)
             }
@@ -300,17 +308,24 @@ final class ValueEditorScreen: Screen {
     func makeView(_ machine: Machine) -> AnyView {
         let size = machine.displayFont
         let style = MathStyle(fontSize: size, cursorVisible: machine.cursorVisible)
+        let heading = title
+        let rows = fields
+        let chosen = selection
+        let editing = editingIndex
+        let editBuffer = buffer
+        let editCursor = cursor
+
         return AnyView(
             VStack(alignment: .leading, spacing: 1) {
-                if !title.isEmpty { MenuTitle(text: title, size: size) }
-                ForEach(Array(fields.enumerated()), id: \.offset) { index, field in
+                if !heading.isEmpty { MenuTitle(text: heading, size: size) }
+                ForEach(Array(rows.enumerated()), id: \.offset) { index, field in
                     HStack(spacing: 2) {
                         Text(field.label + ":")
                             .font(LCD.font(size))
                             .foregroundColor(LCD.ink)
                         Spacer(minLength: 0)
-                        if editingIndex == index, let buffer = buffer {
-                            MathView(list: buffer, cursor: cursor, style: style)
+                        if editing == index, let editBuffer = editBuffer {
+                            MathView(list: editBuffer, cursor: editCursor, style: style)
                         } else {
                             Text(Formatter.numberToString(field.get(machine), machine.settings))
                                 .font(LCD.font(size))
@@ -318,8 +333,8 @@ final class ValueEditorScreen: Screen {
                         }
                     }
                     .padding(.horizontal, size * 0.2)
-                    .background(index == selection && editingIndex == nil ? LCD.ink.opacity(0.16)
-                                                                          : Color.clear)
+                    .background(index == chosen && editing == nil ? LCD.ink.opacity(0.16)
+                                                                  : Color.clear)
                 }
                 Spacer(minLength: 0)
             }

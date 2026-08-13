@@ -70,6 +70,7 @@ final class HomeScreen: Screen {
 
     func makeView(_ machine: Machine) -> AnyView {
         let size = machine.displayFont
+        let chosen = selection
         let columns = [GridItem(.flexible()), GridItem(.flexible()), GridItem(.flexible())]
         return AnyView(
             LazyVGrid(columns: columns, spacing: size * 0.25) {
@@ -81,12 +82,12 @@ final class HomeScreen: Screen {
                             }
                         }
                         .frame(width: size * 2.1, height: size * 1.5)
-                        .foregroundColor(index == selection ? LCD.background : LCD.ink)
-                        .background(index == selection ? LCD.ink : Color.clear)
+                        .foregroundColor(index == chosen ? LCD.background : LCD.ink)
+                        .background(index == chosen ? LCD.ink : Color.clear)
                         .overlay(Rectangle().stroke(LCD.ink, lineWidth: 1))
 
                         Text(entry.name)
-                            .font(LCD.font(size * 0.8, bold: index == selection))
+                            .font(LCD.font(size * 0.8, bold: index == chosen))
                             .foregroundColor(LCD.ink)
                             .lineLimit(1)
                             .minimumScaleFactor(0.6)
@@ -387,22 +388,22 @@ final class TableScreen: Screen {
         }
         let showsG = machine.settings.tableStyle == .both
         let perPage = 3
-        let start = max(0, min(selectedRow - 1, rows.count - perPage))
-        let end = min(rows.count, start + perPage)
+        let data = rows
+        let chosen = selectedRow
+        let settings = machine.settings
+        let start = max(0, min(chosen - 1, data.count - perPage))
+        let end = min(data.count, start + perPage)
 
         return AnyView(
             VStack(spacing: 0) {
                 TableRowView(cells: showsG ? ["x", "f(x)", "g(x)"] : ["x", "f(x)"],
                              header: true, selected: false, size: size)
                 ForEach(start..<max(start, end), id: \.self) { index in
-                    let row = rows[index]
-                    TableRowView(cells: showsG
-                                    ? ["\(index + 1):" + Formatter.numberToString(row.x, machine.settings),
-                                       row.f, row.g]
-                                    : ["\(index + 1):" + Formatter.numberToString(row.x, machine.settings),
-                                       row.f],
+                    let row = data[index]
+                    let label = "\(index + 1):" + Formatter.numberToString(row.x, settings)
+                    TableRowView(cells: showsG ? [label, row.f, row.g] : [label, row.f],
                                  header: false,
-                                 selected: index == selectedRow,
+                                 selected: index == chosen,
                                  size: size)
                 }
                 Spacer(minLength: 0)
@@ -537,11 +538,17 @@ final class StatisticsScreen: Screen {
     func makeView(_ machine: Machine) -> AnyView {
         let size = machine.displayFont
         let names = columns(machine)
-        let rows = machine.statisticsRows
+        let data = machine.statisticsRows
+        let settings = machine.settings
         let perPage = 3
-        let start = max(0, min(selectedRow - 1, max(0, rows.count + 1 - perPage)))
-        let end = min(rows.count + 1, start + perPage)
+        let chosenRow = selectedRow
+        let chosenColumn = selectedColumn
+        let editBuffer = buffer
+        let editCursor = cursor
+        let start = max(0, min(chosenRow - 1, max(0, data.count + 1 - perPage)))
+        let end = min(data.count + 1, start + perPage)
         let style = MathStyle(fontSize: size * 0.9, cursorVisible: machine.cursorVisible)
+        let caption = machine.statisticsType.label + "   TOOLS for results"
 
         return AnyView(
             VStack(spacing: 0) {
@@ -554,12 +561,19 @@ final class StatisticsScreen: Screen {
                             .overlay(Rectangle().stroke(LCD.ink.opacity(0.45), lineWidth: 0.6))
                             .foregroundColor(LCD.ink)
                         ForEach(0..<names.count, id: \.self) { column in
-                            statisticsCell(machine: machine, row: index, column: column,
-                                           size: size, style: style)
+                            StatCellView(
+                                text: StatisticsScreen.cellText(rows: data, row: index,
+                                                                column: column, settings: settings),
+                                selected: index == chosenRow && column == chosenColumn,
+                                buffer: (index == chosenRow && column == chosenColumn)
+                                    ? editBuffer : nil,
+                                cursor: editCursor,
+                                size: size,
+                                style: style)
                         }
                     }
                 }
-                Text(machine.statisticsType.label + "   TOOLS for results")
+                Text(caption)
                     .font(LCD.font(size * 0.8))
                     .foregroundColor(LCD.dim)
                 Spacer(minLength: 0)
@@ -567,17 +581,32 @@ final class StatisticsScreen: Screen {
         )
     }
 
-    @ViewBuilder
-    private func statisticsCell(machine: Machine, row: Int, column: Int,
-                                size: CGFloat, style: MathStyle) -> some View {
-        let isSelected = (row == selectedRow && column == selectedColumn)
-        let editing = isSelected && buffer != nil
+    static func cellText(rows: [[Double]], row: Int, column: Int,
+                         settings: CalcSettings) -> String {
+        guard row < rows.count else { return "" }
+        let values = rows[row]
+        guard column < values.count else { return "" }
+        return Formatter.numberToString(values[column], settings)
+    }
+}
+
+struct StatCellView: View {
+    let text: String
+    let selected: Bool
+    let buffer: NodeList?
+    let cursor: Cursor?
+    let size: CGFloat
+    let style: MathStyle
+
+    private var editing: Bool { buffer != nil }
+
+    var body: some View {
         Group {
-            if editing, let buffer = buffer {
+            if let buffer = buffer {
                 MathView(list: buffer, cursor: cursor, style: style, showsPlaceholder: false)
                     .frame(maxWidth: .infinity, alignment: .trailing)
             } else {
-                Text(cellText(machine: machine, row: row, column: column))
+                Text(text)
                     .font(LCD.font(size * 0.9))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
@@ -585,16 +614,9 @@ final class StatisticsScreen: Screen {
             }
         }
         .padding(.horizontal, 2)
-        .foregroundColor(isSelected && !editing ? LCD.background : LCD.ink)
-        .background(isSelected && !editing ? LCD.ink : Color.clear)
+        .foregroundColor(selected && !editing ? LCD.background : LCD.ink)
+        .background(selected && !editing ? LCD.ink : Color.clear)
         .overlay(Rectangle().stroke(LCD.ink.opacity(0.45), lineWidth: 0.6))
-    }
-
-    private func cellText(machine: Machine, row: Int, column: Int) -> String {
-        guard row < machine.statisticsRows.count else { return "" }
-        let values = machine.statisticsRows[row]
-        guard column < values.count else { return "" }
-        return Formatter.numberToString(values[column], machine.settings)
     }
 }
 
