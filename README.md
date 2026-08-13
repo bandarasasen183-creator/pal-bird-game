@@ -15,3 +15,18 @@ A Flappy Bird-style game built in Java using Swing.
    javac PalBird.java
 3. Run:
    java PalBird
+
+---
+
+# 🧮 fx-8200 AU calculator
+
+This repository also holds a scientific calculator that works like the Casio
+fx-8200 AU ClassWiz — exact fractions and surds, the natural textbook display,
+and the Calculate / Statistics / Distribution / Table / Complex / Vector apps.
+It runs offline and costs nothing.
+
+- **iPhone app** — open `ios/FX8200.xcodeproj` in Xcode and press ⌘R.
+  See [`ios/README.md`](ios/README.md).
+- **Browser** — open `calculator/app/index.html`.
+  See [`calculator/README.md`](calculator/README.md).
+- **Tests** — `node calculator/test/engine.test.js`

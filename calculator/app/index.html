@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#161618">
+<meta name="description" content="A free, offline scientific calculator that works like the Casio fx-8200 AU ClassWiz.">
+<title>fx-8200 AU — Scientific Calculator</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="calc" id="calc">
+
+    <div class="brand">
+      <div class="brand-name">CASIO</div>
+      <div class="brand-model">fx-8200 AU</div>
+    </div>
+
+    <div class="screen-frame">
+      <div class="screen" id="screen">
+        <div class="status" id="status"></div>
+        <div class="lcd" id="lcd"></div>
+      </div>
+      <div class="classwiz">CLASSWIZ</div>
+    </div>
+
+    <div class="keys" id="keys"></div>
+
+  </div>
+</div>
+
+<div class="hint" id="hint">
+  <button class="hint-toggle" id="hintToggle" type="button" aria-label="Help">?</button>
+  <div class="hint-panel" id="hintPanel">
+    <h2>Quick guide</h2>
+    <ul>
+      <li><b>HOME</b> picks the app: Calculate, Statistics, Distribution, Table, Complex, Vector.</li>
+      <li><b>SHIFT</b> then a key uses the blue label above it (SHIFT&nbsp;4 = A, SHIFT&nbsp;EXE = ≈).</li>
+      <li><b>FORMAT</b> switches an answer between fraction, decimal, mixed number, standard form and degrees&nbsp;·&nbsp;minutes&nbsp;·&nbsp;seconds.</li>
+      <li><b>CATALOG</b> lists every function; <b>TOOLS</b> holds the settings for the app you are in.</li>
+      <li>Your keyboard works too: digits, <code>+ - * /</code>, <code>Enter</code>, <code>Backspace</code>, <code>Esc</code>, arrow keys.</li>
+    </ul>
+    <p class="hint-foot">Everything runs on this device. Nothing is sent anywhere, and it keeps working with no connection.</p>
+  </div>
+</div>
+
+<script src="js/exact.js"></script>
+<script src="js/scalar.js"></script>
+<script src="js/expr.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/evaluate.js"></script>
+<script src="js/format.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/apps.js"></script>
+<script src="js/menus.js"></script>
+<script src="js/keypad.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
