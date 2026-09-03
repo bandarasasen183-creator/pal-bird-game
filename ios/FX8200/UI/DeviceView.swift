@@ -7,20 +7,19 @@
 //
 
 import SwiftUI
-import Combine
 import UIKit
 
 struct DeviceView: View {
 
     @StateObject private var machine = Machine()
-    @State private var cursorVisible = true
-
-    private let blink = Timer.publish(every: 0.55, on: .main, in: .common).autoconnect()
 
     // the design is 22 units wide and about 46 tall
     private let designWidth: CGFloat = 22
     private let designHeight: CGFloat = 46
 
+    // The cursor used to blink on a timer, but that rebuilt the whole view
+    // tree twice a second for a cosmetic effect. A steady cursor costs
+    // nothing and cannot wedge the interface.
     var body: some View {
         GeometryReader { geometry in
             let unit = min(geometry.size.width / designWidth,
@@ -29,11 +28,6 @@ struct DeviceView: View {
                 .frame(width: geometry.size.width, height: geometry.size.height)
         }
         .background(Color(red: 0.051, green: 0.051, blue: 0.059))
-        .onReceive(blink) { _ in
-            cursorVisible.toggle()
-            machine.cursorVisible = cursorVisible
-            machine.refresh()
-        }
     }
 
     private func content(unit: CGFloat) -> some View {

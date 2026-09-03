@@ -14,9 +14,11 @@ import SwiftUI
 struct FX8200App: App {
     var body: some Scene {
         WindowGroup {
+            // The status bar and the home indicator stay visible on purpose.
+            // Hiding them looks tidier, but if the app ever stops responding
+            // there is then no visible way out of it, and the phone appears
+            // broken rather than the app. Never worth it.
             DeviceView()
-                .statusBarHidden(true)
-                .persistentSystemOverlays(.hidden)
                 .preferredColorScheme(.dark)
                 .ignoresSafeArea(.keyboard)
         }
